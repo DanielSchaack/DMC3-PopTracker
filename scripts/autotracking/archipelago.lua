@@ -141,9 +141,6 @@ function preOnClear()
 		for _, value in pairs(Archipelago.CheckedLocations) do
 			table.insert(ALL_LOCATIONS, #ALL_LOCATIONS + 1, value)
 		end
-		HINTS_ID = "_read_hints_" .. TEAM_NUMBER .. "_" .. PLAYER_ID
-		Archipelago:SetNotify({ HINTS_ID })
-		Archipelago:Get({ HINTS_ID })
 	end
 
 	print(Archipelago.Seed)
@@ -284,8 +281,7 @@ function onClear(slot_data)
 		activateMissionAssignment(1)
 		for i = 2, 20 do
 			local slot = getCurrentSlot(i)
-			local m = Tracker:FindObjectForCode("m" .. slot .. "_assignment")
-			m.CurrentStage = 0
+			Tracker:FindObjectForCode("m" .. slot .. "_assignment").CurrentStage = 0
 			Tracker:FindObjectForCode("Assignment Slot #" .. slot).Active = false
 		end
 	end
@@ -308,6 +304,13 @@ function onClear(slot_data)
 		Tracker:FindObjectForCode("Orb Checks").CurrentStage = 1
 	else
 		Tracker:FindObjectForCode("Orb Checks").CurrentStage = 0
+	end
+
+	local has_gun_shop = slot_data["shop_gun_checks"]
+	if has_gun_shop then
+		Tracker:FindObjectForCode("Guns Checks").CurrentStage = 1
+	else
+		Tracker:FindObjectForCode("Guns Checks").CurrentStage = 0
 	end
 
 	MANUAL_CHECKED = false
@@ -392,20 +395,26 @@ function onClear(slot_data)
 		end
 
 		HINTS_ID = "_read_hints_" .. TEAM_NUMBER .. "_" .. PLAYER_ID
-		Archipelago:SetNotify({ HINTS_ID })
-		Archipelago:Get({ HINTS_ID })
+        PLAYER_NAME = Archipelago:GetPlayerAlias(PLAYER_ID)
+		ROOM_ID = "RoomUpdate_" .. PLAYER_NAME
+		MAX_MISSION_ID = "MaxMissions_" .. PLAYER_NAME
+		GUN_LEVEL_ID = "GunLevels_" .. PLAYER_NAME
+		STYLE_LEVEL_ID = "StyleLevels_" .. PLAYER_NAME
+		SKILL_UPDATE_ID = "SkillUpdate_" .. PLAYER_NAME
+		Archipelago:SetNotify({ HINTS_ID, ROOM_ID, MAX_MISSION_ID, GUN_LEVEL_ID, STYLE_LEVEL_ID, SKILL_UPDATE_ID })
+		Archipelago:Get({ HINTS_ID, ROOM_ID, MAX_MISSION_ID, GUN_LEVEL_ID, STYLE_LEVEL_ID, SKILL_UPDATE_ID })
 	end
 	ScriptHost:AddOnFrameHandler("load handler", OnFrameHandler)
 	MANUAL_CHECKED = true
 
 	Tracker:FindObjectForCode("Completed Missions").AcquiredCount = 0
-	local has_randomised_styles = slot_data["randomize_styles"]
-	if not has_randomised_styles then
-		Tracker:FindObjectForCode("Progressive Trickster").CurrentStage = 1
-		Tracker:FindObjectForCode("Progressive Swordmaster").CurrentStage = 1
-		Tracker:FindObjectForCode("Progressive Gunslinger").CurrentStage = 1
-		Tracker:FindObjectForCode("Progressive Royalguard").CurrentStage = 1
-	end
+	-- local has_randomised_styles = slot_data["randomize_styles"]
+	-- if not has_randomised_styles then
+	-- 	Tracker:FindObjectForCode("Progressive Trickster").CurrentStage = 1
+	-- 	Tracker:FindObjectForCode("Progressive Swordmaster").CurrentStage = 1
+	-- 	Tracker:FindObjectForCode("Progressive Gunslinger").CurrentStage = 1
+	-- 	Tracker:FindObjectForCode("Progressive Royalguard").CurrentStage = 1
+	-- end
 end
 
 function onItem(index, item_id, item_name, player_number)
@@ -491,7 +500,7 @@ function onLocation(location_id, location_name)
 				location_obj.Active = true
 			end
 
-			updateAvailableMissions(location)
+			-- updateAvailableMissions(location)
 		else
 			print(string.format("onLocation: could not find location_object for code %s", location))
 		end
@@ -500,7 +509,7 @@ function onLocation(location_id, location_name)
 end
 
 function OnNotify(key, value, old_value)
-	if AUTOTRACKER_ENABLE_DEBUG_LOGGING_AP then
+	if AUTOTRACKER_ENABLE_DEBUG_LOGGING_AP and value ~= nil then
 		print(string.format("called onNotify: key %s, value %s, old_value %s", key, value, old_value))
 	end
 	if value ~= old_value and key == HINTS_ID then
@@ -516,10 +525,173 @@ function OnNotify(key, value, old_value)
 		end
 		Tracker.BulkUpdate = false
 	end
+	if value ~= old_value and value ~= nil and key == ROOM_ID and value ~= nil then
+		print(string.format("called onNotify: key %s, value %s, old_value %s", key, dump_table(value, 2), dump_table(old_value, 2)))
+	end
+	if value ~= old_value and value ~= nil and key == MAX_MISSION_ID and value ~= nil then
+		print(string.format("called onNotify: key %s, value %s, old_value %s", key, dump_table(value, 2), dump_table(old_value, 2)))
+        activateMissions(value)
+	end
+	if value ~= old_value and value ~= nil and key == GUN_LEVEL_ID and value ~= nil then
+		print(string.format("called onNotify: key %s, value %s, old_value %s", key, dump_table(value, 2), dump_table(old_value, 2)))
+        for gun, level in pairs(value) do
+            Tracker:FindObjectForCode(gun .. " - Progressive Upgrade").AcquiredCount = level
+        end
+	end
+	if value ~= old_value and value ~= nil and key == STYLE_LEVEL_ID and value ~= nil and not SLOT_DATA["randomize_styles"] then
+		print(string.format("called onNotify: key %s, value %s, old_value %s", key, dump_table(value, 2), dump_table(old_value, 2)))
+        for style, level in pairs(value) do
+            local style_item = Tracker:FindObjectForCode("Progressive " .. style)
+            if style_item then
+                style_item.CurrentStage = level + 1
+            end
+        end
+	end
+	if value ~= old_value and value ~= nil and key == SKILL_UPDATE_ID then
+		print(string.format("called onNotify: key %s, value %s, old_value %s", key, dump_table(value, 2), dump_table(old_value, 2)))
+        addSkillFlags(value)
+	end
+end
+
+function activateMissions(value)
+    local max_val = nil
+    for _, t in pairs(value) do
+        for i, _ in ipairs(t) do
+            if max_val == nil or i > max_val then
+                max_val = i
+            end
+        end
+    end
+    if max_val > 20 then
+        return
+    end
+    for mission = 1, max_val do
+        activateMissionAssignment(mission)
+    end
+end
+
+function addSkillFlags(value)
+    -- index 1
+    local REBELLION_STINGER_1 = 1 << 7
+    local REBELLION_STINGER_2 = 1 << 8
+    local REBELLION_DRIVE = 1 << 13
+
+    -- index 2
+    local CERBERUS_WINDMILL = 1 << 5
+    local CERBERUS_REVOLVER = 1 << 7
+    local AGNIANDRUDRA_JETSTREAM_2 = 1 << 27
+    local AGNIANDRUDRA_JETSTREAM_3 = 1 << 28
+    local AGNIANDRUDRA_WHIRLWIND = 1 << 30
+
+    -- index 3
+    local NEVAN_BAT_RIFT_2 = 1 << 21
+    local NEVAN_REVERB_SHOCK_1 = 1 << 22
+    local NEVAN_REVERB_SHOCK_2 = 1 << 23
+
+    -- index 4
+    local NEVAN_VOLUME_UP = 1 << 1
+    local NEVAN_AIR_RAID = 1 << 2
+    local BEOWULF_BEAST_UPPERCUT = 1 << 21
+    local BEOWULF_RISING_DRAGON = 1 << 22
+    local BEOWULF_STRAIGHT = 1 << 26
+
+    -- index 7
+    local REBELLION_AIR_HIKE = 1 << 18
+    local AGNIANDRUDRA_AIR_HIKE = 1 << 19
+    local BEOWULF_AIR_HIKE = 1 << 20
+    for index, val in ipairs(value) do
+        if index == 1 and (val & REBELLION_STINGER_1) > 0 then
+            Tracker:FindObjectForCode("Rebellion - Progressive Stinger").AcquiredCount = 1
+        end
+
+        if index == 1 and (val & REBELLION_STINGER_2) > 0 then
+            Tracker:FindObjectForCode("Rebellion - Progressive Stinger").AcquiredCount = 2
+        end
+
+        if index == 1 and (val & REBELLION_DRIVE) > 0 then
+            Tracker:FindObjectForCode("Rebellion - Drive").Active = true
+        end
+
+        --
+
+        if index == 2 and (val & CERBERUS_WINDMILL) > 0 then
+            Tracker:FindObjectForCode("Cerberus - Windmill").Active = true
+        end
+
+        if index == 2 and (val & CERBERUS_REVOLVER) > 0 then
+            Tracker:FindObjectForCode("Cerberus - Revolver Level 2").Active = true
+        end
+
+        if index == 2 and (val & AGNIANDRUDRA_WHIRLWIND) > 0 then
+            Tracker:FindObjectForCode("Agni and Rudra - Whirlwind").Active = true
+        end
+
+        if index == 2 and (val & AGNIANDRUDRA_JETSTREAM_2) > 0 then
+            Tracker:FindObjectForCode("Agni and Rudra - Progressive Jetstream").AcquiredCount = 1
+        end
+
+        if index == 2 and (val & AGNIANDRUDRA_JETSTREAM_3) > 0 then
+            Tracker:FindObjectForCode("Agni and Rudra - Progressive Jetstream").AcquiredCount = 2
+        end
+
+        --
+
+        if index == 3 and (val & NEVAN_BAT_RIFT_2) > 0 then
+            Tracker:FindObjectForCode("Nevan - Batrift Level 2").Active = true
+        end
+
+        if index == 3 and (val & NEVAN_REVERB_SHOCK_1) > 0 then
+            Tracker:FindObjectForCode("Nevan - Progressive Reverbshock").AcquiredCount = 1
+        end
+
+        if index == 3 and (val & NEVAN_REVERB_SHOCK_2) > 0 then
+            Tracker:FindObjectForCode("Nevan - Progressive Reverbshock").AcquiredCount = 2
+        end
+
+        --
+
+        if index == 4 and (val & NEVAN_VOLUME_UP) > 0 then
+            Tracker:FindObjectForCode("Nevan - Volume Up").Active = true
+        end
+
+        if index == 4 and (val & NEVAN_AIR_RAID) > 0 then
+            Tracker:FindObjectForCode("Nevan - Airraid").Active = true
+        end
+
+        if index == 4 and (val & BEOWULF_BEAST_UPPERCUT) > 0 then
+            Tracker:FindObjectForCode("Beowulf - Progressive Uppercut").AcquiredCount = 1
+        end
+
+        if index == 4 and (val & BEOWULF_RISING_DRAGON) > 0 then
+            Tracker:FindObjectForCode("Beowulf - Progressive Uppercut").AcquiredCount = 2
+        end
+
+        if index == 4 and (val & BEOWULF_STRAIGHT) > 0 then
+            Tracker:FindObjectForCode("Beowulf - Straight Level 2").Active = true
+        end
+
+        --
+
+        if index == 7 and (val & REBELLION_AIR_HIKE) > 0 then
+            Tracker:FindObjectForCode("Rebellion - Airhike").Active = true
+        end
+
+        if index == 7 and (val & AGNIANDRUDRA_AIR_HIKE) > 0 then
+            Tracker:FindObjectForCode("Agni and Rudra - Airhike").Active = true
+        end
+
+        if index == 7 and (val & BEOWULF_AIR_HIKE) > 0 then
+            Tracker:FindObjectForCode("Beowulf - Airhike").Active = true
+        end
+    end
 end
 
 function OnNotifyLaunch(key, value)
-	if key == HINTS_ID then
+	if AUTOTRACKER_ENABLE_DEBUG_LOGGING_AP then
+		print(string.format("called onNotifyLaunch: key %s, value %s", key, value))
+	end
+	if key == HINTS_ID and value ~= nil then
+		print(string.format("called onNotifyLaunch: key %s, value %s", key, dump_table(value, 2)))
 		Tracker.BulkUpdate = true
 		for _, hint in ipairs(value) do
 			if hint.finding_player == Archipelago.PlayerNumber then
@@ -531,6 +703,32 @@ function OnNotifyLaunch(key, value)
 			end
 		end
 		Tracker.BulkUpdate = false
+	end
+	if key == ROOM_ID and value ~= nil then
+		print(string.format("called onNotifyLaunch: key %s, value %s", key, dump_table(value, 2)))
+	end
+	if key == MAX_MISSION_ID and value ~= nil then
+		print(string.format("called onNotifyLaunch: key %s, value %s", key, dump_table(value, 2)))
+        activateMissions(value)
+	end
+	if key == GUN_LEVEL_ID and value ~= nil then
+		print(string.format("called onNotifyLaunch: key %s, value %s", key, dump_table(value, 2)))
+        for gun, level in pairs(value) do
+            Tracker:FindObjectForCode(gun .. " - Progressive Upgrade").AcquiredCount = level
+        end
+	end
+	if key == STYLE_LEVEL_ID and value ~= nil and not SLOT_DATA["randomize_styles"] then
+		print(string.format("called onNotifyLaunch: key %s, value %s", key, dump_table(value, 2)))
+        for style, level in pairs(value) do
+            local style_item = Tracker:FindObjectForCode("Progressive " .. style)
+            if style_item then
+                style_item.CurrentStage = level + 1
+            end
+        end
+	end
+	if key == SKILL_UPDATE_ID and value ~= nil then
+		print(string.format("called onNotifyLaunch: key %s, value %s", key, dump_table(value, 2)))
+        addSkillFlags(value)
 	end
 end
 
@@ -555,7 +753,19 @@ function onBounce(json)
 	if AUTOTRACKER_ENABLE_DEBUG_LOGGING_AP then
 		print(string.format("called onBounce: %s", dump_table(json)))
 	end
-	-- your code goes here
+    local data = json["data"]
+    if data then
+        local mission = data["mission"]
+        local room = data["room"]
+        if mission and mission < 1 or mission > 20 then
+            updateMap(0, 0)
+        elseif mission and room then
+            updateMap(mission, room)
+
+            local assigned_mission_slot = ASSIGNMENTS_MISSION[tonumber(mission)]
+            activateMissionAssignment(assigned_mission_slot)
+        end
+    end
 end
 
 function UpdateHints(locationID, status) -->

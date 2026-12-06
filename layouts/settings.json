@@ -68,6 +68,32 @@
                 "Orb Checks"
             ],
             [
+                "Guns Checks"
+            ],
+            [
+                "Show Out of Mission Checks"
+            ],
+            [
+                "Automated Tab Tracking"
+            ]
+        ]
+    },
+    "settings_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "center",
+        "item_margin": "10,4",
+        "item_size": 32,
+        "rows": [
+            [
+                "SS Rank Completions"
+            ],
+            [
+                "Orb Checks"
+            ],
+            [
+                "Guns Checks"
+            ],
+            [
                 "Show Out of Mission Checks"
             ],
             [

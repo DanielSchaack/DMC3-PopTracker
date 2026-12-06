@@ -1,12 +1,36 @@
 {
     "name": "Devil May Cry 3 Archipelago",
     "game_name": "Devil May Cry 3",
-    "package_version": "0.3.2",
+    "package_version": "0.4.0",
     "package_uid": "devil_may_cry_3_ap",
     "author": "Daniel Schaack",
     "variants": {
-        "Full Tracker": {
-            "display_name": "Full Tracker",
+        "Vertical Tracker Big": {
+            "display_name": "Tracker - Vertical - Big",
+            "flags": [
+                "ap"
+            ]
+        },
+        "Horizontal Tracker Big": {
+            "display_name": "Tracker - Horizontal - Big",
+            "flags": [
+                "ap"
+            ]
+        },
+        "Vertical Tracker Small": {
+            "display_name": "Tracker - Vertical - Small",
+            "flags": [
+                "ap"
+            ]
+        },
+        "Horizontal Tracker Small": {
+            "display_name": "Tracker - Horizontal - Small",
+            "flags": [
+                "ap"
+            ]
+        },
+        "Mission Tracker": {
+            "display_name": "Tracker - Missions",
             "flags": [
                 "ap"
             ]

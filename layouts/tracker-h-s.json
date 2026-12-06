@@ -1,0 +1,105 @@
+{
+    "tracker_default": {
+        "type": "container",
+        "background": "#00000000",
+        "content": {
+            "type": "dock",
+            "dock": "left",
+            "h_alignment": "stretch",
+            "v_alignment": "stretch",
+            "content": [
+                {
+                    "type": "container",
+                    "content": [
+                            {
+                                "type": "layout",
+                                "key": "tabbed_maps"
+                            }
+                        ]
+                    },
+                {
+                    "type": "dock",
+                    "dock": "bottom",
+                    "content": [
+                        {
+                            "type": "array",
+                            "orientation": "horizontal",
+                            "content": [
+                                {
+                                    "type": "group",
+                                    "header": "Devil Arms",
+                                    "content": {
+                                        "type": "layout",
+                                        "key": "devil_arms_grid_s"
+                                    }
+                                },
+                                {
+                                    "type": "group",
+                                    "header": "Guns",
+                                    "content": {
+                                        "type": "layout",
+                                        "key": "guns_grid_s"
+                                    }
+                                },
+                                {
+                                    "type": "group",
+                                    "header": "Styles",
+                                    "content": {
+                                        "type": "layout",
+                                        "key": "styles_grid_s"
+                                    }
+                                },
+                                {
+                                    "type": "group",
+                                    "header": "Misc.",
+                                    "content": {
+                                        "type": "layout",
+                                        "key": "progressive_items_grid_s"
+                                    }
+                                },
+                                {
+                                    "type": "array",
+                                    "header": "Missions Key Items 1",
+                                    "content": [
+                                        {
+                                            "type": "layout",
+                                            "key": "missions_keyitems_grid_h1_s"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "array",
+                                    "header": "Missions Key Items 2",
+                                    "content": [
+                                        {
+                                            "type": "layout",
+                                            "key": "missions_keyitems_grid_h2_s"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "group",
+                                    "header": "Settings",
+                                    "content": {
+                                        "type": "layout",
+                                        "key": "settings_grid_s"
+                                    }
+                                },
+                                {
+                                    "type": "array",
+                                    "header": "Missions Assignments",
+                                    "content": [
+                                        {
+                                            "type": "layout",
+                                            "key": "mission_assignments_grid_horizontal_s"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

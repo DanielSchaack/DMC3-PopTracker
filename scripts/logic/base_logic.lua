@@ -39,7 +39,6 @@ function activateMissionAssignment(mission_idx)
 	local slot = getCurrentSlot(mission_idx)
 	Tracker:FindObjectForCode("m" .. slot .. "_assignment").CurrentStage = MISSION_ASSIGNMENTS[tonumber(mission_idx)]
     Tracker:FindObjectForCode("Assignment Slot #" .. slot).Active = true
-
 end
 
 function updateAvailableMissions(location)
@@ -182,7 +181,9 @@ function hasRequiredSSDifficulty()
 end
 
 function hasAirhike()
-	return has("Rebellion - Airhike") or has("Agni and Rudra - Airhike") or has("Beowulf - Airhike")
+    return (has("Rebellion") and has("Rebellion - Airhike"))
+        or (has("Agni and Rudra") and has("Agni and Rudra - Airhike"))
+        or (has("Beowulf") and has("Beowulf - Airhike"))
 end
 
 function notHasAirhike()

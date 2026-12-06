@@ -93,7 +93,7 @@
                                     "content": [
                                         {
                                             "type": "layout",
-                                            "key": "mission_assignments_grid"
+                                            "key": "mission_assignments_grid_horizontal_b"
                                         }
                                     ]
                                 }

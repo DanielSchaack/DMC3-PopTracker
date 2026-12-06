@@ -1,10 +1,29 @@
-
 {
     "progressive_items_grid": {
         "type": "itemgrid",
         "h_alignment": "center",
         "item_margin": "-6,1",
         "item_size": 48,
+        "rows": [
+            [
+                "Devil Trigger"
+            ],
+            [
+                "Blue Orb"
+            ],
+            [
+                "Purple Orb"
+            ],
+            [
+                "Completed Missions"
+            ]
+        ]
+    },
+    "progressive_items_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "center",
+        "item_margin": "0,4",
+        "item_size": 32,
         "rows": [
             [
                 "Devil Trigger"

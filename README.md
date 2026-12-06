@@ -8,11 +8,6 @@ A PopTracker pack for Devil May Cry 3 Archipelago Randomizer.
 2. Download the [latest release](https://github.com/Vinaigre1/DMC3-PopTracker/releases) of this pack.
 3. Place the downloaded zip file in PopTracker's `packs` directory.
 
-## Known Issues
-
-- Non randomised options (gun levels, devil arms skills, styles) are _not_ tracked
--> Workarounds: Manual tracking by clicking the respective icons
-
 ## ToDo
 
 - Higher resolution styles and abilities.

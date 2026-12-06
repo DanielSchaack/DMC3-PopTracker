@@ -29,6 +29,36 @@
             }
         ]
     },
+    "devil_arms_grid_s": {
+        "type": "array",
+        "orientation": "vertical",
+        "content": [
+            {
+                "type": "layout",
+                "key": "rebellion_grid_s"
+            },
+            {
+                "type": "layout",
+                "key": "cerberus_grid_s"
+            },
+            {
+                "type": "layout",
+                "key": "agni_and_rudra_grid_s"
+            },
+            {
+                "type": "layout",
+                "key": "nevan_grid_s"
+            },
+            {
+                "type": "layout",
+                "key": "beowulf_grid_s"
+            },
+            {
+                "type": "layout",
+                "key": "movement_grid_s"
+            }
+        ]
+    },
     "rebellion_grid": {
         "type": "itemgrid",
         "h_alignment": "left",
@@ -100,6 +130,86 @@
         "h_alignment": "left",
         "item_margin": "10,-4",
         "item_size": 48,
+        "rows": [
+            [
+                "Rebellion - Airhike",
+                "Agni and Rudra - Airhike",
+                "Beowulf - Airhike",
+                "Nevan - Airraid"
+            ]
+        ]
+    },
+    "rebellion_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "left",
+        "item_margin": "3,0",
+        "item_size": 32,
+        "rows": [
+            [
+                "Rebellion",
+                "Rebellion - Progressive Stinger",
+                "Rebellion - Drive"
+            ]
+        ]
+    },
+    "cerberus_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "left",
+        "item_margin": "3,0",
+        "item_size": 32,
+        "rows": [
+            [
+                "Cerberus",
+                "Cerberus - Revolver Level 2",
+                "Cerberus - Windmill"
+            ]
+        ]
+    },
+    "agni_and_rudra_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "left",
+        "item_margin": "3,0",
+        "item_size": 32,
+        "rows": [
+            [
+                "Agni and Rudra",
+                "Agni and Rudra - Progressive Jetstream",
+                "Agni and Rudra - Whirlwind"
+            ]
+        ]
+    },
+    "nevan_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "left",
+        "item_margin": "3,0",
+        "item_size": 32,
+        "rows": [
+            [
+                "Nevan",
+                "Nevan - Progressive Reverbshock",
+                "Nevan - Batrift Level 2",
+                "Nevan - Volume Up"
+            ]
+        ]
+    },
+    "beowulf_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "left",
+        "item_margin": "3,0",
+        "item_size": 32,
+        "rows": [
+            [
+                "Beowulf",
+                "Beowulf - Progressive Uppercut",
+                "Beowulf - Straight Level 2"
+            ]
+        ]
+    },
+    "movement_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "left",
+        "item_margin": "3,0",
+        "item_size": 32,
         "rows": [
             [
                 "Rebellion - Airhike",

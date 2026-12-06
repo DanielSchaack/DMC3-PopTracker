@@ -22,7 +22,7 @@
                         "force_invisibility_rules": [
                             "show_oom_available, $notHasMission|10",
                             "show_oom_available, $notHasAirhike",
-                            "show_oom_available, $notHas|Progressive Trickster Stage 2, $notHas|Progressive Trickster Stage 2, $hasAirhike",
+                            "show_oom_available, $notHas|Progressive Trickster Stage 2, $notHas|Progressive Trickster Stage 3, $hasAirhike",
                             "show_oom_off"
                         ]
                     }

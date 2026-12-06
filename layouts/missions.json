@@ -68,7 +68,7 @@
     "mission_10_grid": {
         "type": "itemgrid",
         "h_alignment": "center",
-        "item_margin": "8,0",
+        "item_margin": "8,1",
         "item_h_alignment": "center",
         "item_size": 40,
         "rows": [
@@ -80,7 +80,7 @@
     "mission_11_grid": {
         "type": "itemgrid",
         "h_alignment": "center",
-        "item_margin": "21,0",
+        "item_margin": "21,1",
         "item_h_alignment": "center",
         "item_size": 40,
         "rows": [
@@ -92,7 +92,7 @@
     "mission_12_grid": {
         "type": "itemgrid",
         "h_alignment": "center",
-        "item_margin": "8,0",
+        "item_margin": "8,1",
         "item_h_alignment": "center",
         "item_size": 40,
         "rows": [
@@ -104,7 +104,7 @@
     "mission_13_grid": {
         "type": "itemgrid",
         "h_alignment": "center",
-        "item_margin": "22,0",
+        "item_margin": "22,1",
         "item_h_alignment": "center",
         "item_size": 40,
         "rows": [
@@ -158,6 +158,173 @@
         "item_margin": "8,0",
         "item_h_alignment": "center",
         "item_size": 40,
+        "rows": [
+            [
+                "Golden Sun",
+                "Onyx Moonshard",
+                "Samsara"
+            ]
+        ]
+    },
+    "mission_5_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "center",
+        "item_margin": "7,-2",
+        "item_h_alignment": "center",
+        "item_size": 32,
+        "rows": [
+            [
+                "Astronomical Board",
+                "Vajura",
+                "Soul Of Steel"
+            ]
+        ]
+    },
+    "mission_6_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "center",
+        "item_margin": "7,-2",
+        "item_h_alignment": "center",
+        "item_size": 32,
+        "rows": [
+            [
+                "Essence of Intelligence",
+                "Essence of Technique",
+                "Essence of Fighting"
+            ]
+        ]
+    },
+    "mission_7_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "center",
+        "item_margin": "7,-2",
+        "item_h_alignment": "center",
+        "item_size": 32,
+        "rows": [
+            [
+                "Orihalcon Fragment",
+                "Siren's Shriek",
+                "Crystal Skull"
+            ]
+        ]
+    },
+    "mission_8_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "center",
+        "item_margin": "4,-2",
+        "item_h_alignment": "center",
+        "item_size": 32,
+        "rows": [
+            [
+                "Ignis Fatuus"
+            ]
+        ]
+    },
+    "mission_9_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "center",
+        "item_margin": "0,-2",
+        "item_h_alignment": "center",
+        "item_size": 32,
+        "rows": [
+            [
+                "Ambrosia"
+            ]
+        ]
+    },
+    "mission_10_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "center",
+        "item_margin": "4,-2",
+        "item_h_alignment": "center",
+        "item_size": 32,
+        "rows": [
+            [
+                "Stonemask"
+            ]
+        ]
+    },
+    "mission_11_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "center",
+        "item_margin": "0,-2",
+        "item_h_alignment": "center",
+        "item_size": 32,
+        "rows": [
+            [
+                "Neo Generator"
+            ]
+        ]
+    },
+    "mission_12_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "center",
+        "item_margin": "4,-2",
+        "item_h_alignment": "center",
+        "item_size": 32,
+        "rows": [
+            [
+                "Haywire Neo Generator"
+            ]
+        ]
+    },
+    "mission_13_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "center",
+        "item_margin": "0,-2",
+        "item_h_alignment": "center",
+        "item_size": 32,
+        "rows": [
+            [
+                "Full Orihalcon"
+            ]
+        ]
+    },
+    "mission_15_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "center",
+        "item_margin": "7,-2",
+        "item_h_alignment": "center",
+        "item_size": 32,
+        "rows": [
+            [
+                "Orihalcon Fragment (left)",
+                "Orihalcon Fragment (bottom)",
+                "Orihalcon Fragment (right)"
+            ]
+        ]
+    },
+    "mission_16_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "center",
+        "item_margin": "0,-2",
+        "item_h_alignment": "center",
+        "item_size": 32,
+        "rows": [
+            [
+                "Golden Sun",
+                "Onyx Moonshard"
+            ]
+        ]
+    },
+    "mission_19_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "center",
+        "item_margin": "10,-2",
+        "item_h_alignment": "center",
+        "item_size": 32,
+        "rows": [
+            [
+                "Samsara"
+            ]
+        ]
+    },
+    "mission_16_19_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "center",
+        "item_margin": "7,-2",
+        "item_h_alignment": "center",
+        "item_size": 32,
         "rows": [
             [
                 "Golden Sun",

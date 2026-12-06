@@ -131,5 +131,406 @@
                 ]
             }
         ]
+    },
+    "missions_keyitems_grid_s": {
+        "type": "array",
+        "orientation": "vertical",
+        "content": [
+            {
+                "type": "group",
+                "header": "Mission 05",
+                "dock": "top",
+                "content": {
+                    "type": "layout",
+                    "key": "mission_5_grid_s"
+                }
+            },
+            {
+                "type": "group",
+                "header": "Mission 06",
+                "dock": "top",
+                "content": {
+                    "type": "layout",
+                    "key": "mission_6_grid_s"
+                }
+            },
+            {
+                "type": "group",
+                "header": "Mission 07",
+                "dock": "top",
+                "content": {
+                    "type": "layout",
+                    "key": "mission_7_grid_s"
+                }
+            },
+            {
+                "type": "array",
+                "orientation": "horizontal",
+                "dock": "top",
+                "content": [
+                    {
+                        "type": "group",
+                        "header": "Mission 08",
+                        "dock": "top",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_8_grid_s"
+                        }
+                    },
+                    {
+                        "type": "group",
+                        "header": "Mission 09",
+                        "dock": "top",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_9_grid_s"
+                        }
+                    }
+                ]
+            },
+            {
+                "type": "array",
+                "orientation": "horizontal",
+                "dock": "top",
+                "content": [
+                    {
+                        "type": "group",
+                        "header": "Mission 10",
+                        "dock": "top",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_10_grid_s"
+                        }
+                    },
+                    {
+                        "type": "group",
+                        "header": "",
+                        "dock": "top",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_11_grid_s"
+                        }
+                    }
+                ]
+            },
+            {
+                "type": "array",
+                "orientation": "horizontal",
+                "dock": "top",
+                "content": [
+                    {
+                        "type": "group",
+                        "header": "Mission 12",
+                        "dock": "top",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_12_grid_s"
+                        }
+                    },
+                    {
+                        "type": "group",
+                        "header": "Mission 13",
+                        "dock": "top",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_13_grid_s"
+                        }
+                    }
+                ]
+            },
+            {
+                "type": "group",
+                "header": "Mission 15",
+                "dock": "top",
+                "content": {
+                    "type": "layout",
+                    "key": "mission_15_grid_s"
+                }
+            },
+            {
+                "type": "array",
+                "orientation": "horizontal",
+                "dock": "top",
+                "content": [
+                    {
+                        "type": "group",
+                        "header": "Mission 16        Mission 19",
+                        "dock": "top",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_16_19_grid_s"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "missions_keyitems_grid_h1": {
+        "type": "array",
+        "orientation": "vertical",
+        "item_margin": "0,0",
+        "content": [
+            {
+                "type": "group",
+                "header": "Mission 05",
+                "dock": "top",
+                "content": {
+                    "type": "layout",
+                    "key": "mission_5_grid"
+                }
+            },
+            {
+                "type": "group",
+                "header": "Mission 06",
+                "dock": "top",
+                "content": {
+                    "type": "layout",
+                    "key": "mission_6_grid"
+                }
+            },
+            {
+                "type": "group",
+                "header": "Mission 07",
+                "dock": "top",
+                "content": {
+                    "type": "layout",
+                    "key": "mission_7_grid"
+                }
+            },
+            {
+                "type": "array",
+                "orientation": "horizontal",
+                "dock": "top",
+                "content": [
+                    {
+                        "type": "group",
+                        "header": "Mission 08",
+                        "dock": "top",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_8_grid"
+                        }
+                    },
+                    {
+                        "type": "group",
+                        "header": "Mission 09",
+                        "dock": "top",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_9_grid"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "missions_keyitems_grid_h2": {
+        "type": "array",
+        "orientation": "vertical",
+        "content": [
+            {
+                "type": "array",
+                "orientation": "horizontal",
+                "dock": "top",
+                "content": [
+                    {
+                        "type": "group",
+                        "header": "Mission 10",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_10_grid"
+                        }
+                    },
+                    {
+                        "type": "group",
+                        "header": "",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_11_grid"
+                        }
+                    }
+                ]
+            },
+            {
+                "type": "array",
+                "orientation": "horizontal",
+                "content": [
+                    {
+                        "type": "group",
+                        "header": "Mission 12",
+                        "dock": "top",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_12_grid"
+                        }
+                    },
+                    {
+                        "type": "group",
+                        "header": "Mission 13",
+                        "dock": "top",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_13_grid"
+                        }
+                    }
+                ]
+            },
+            {
+                "type": "group",
+                "header": "Mission 15",
+                "content": {
+                    "type": "layout",
+                    "key": "mission_15_grid"
+                }
+            },
+            {
+                "type": "array",
+                "orientation": "horizontal",
+                "content": [
+                    {
+                        "type": "group",
+                        "header": "Mission 16        Mission 19",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_16_19_grid"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "missions_keyitems_grid_h1_s": {
+        "type": "array",
+        "orientation": "vertical",
+        "item_margin": "0,0",
+        "content": [
+            {
+                "type": "group",
+                "header": "Mission 05",
+                "dock": "top",
+                "content": {
+                    "type": "layout",
+                    "key": "mission_5_grid_s"
+                }
+            },
+            {
+                "type": "group",
+                "header": "Mission 06",
+                "dock": "top",
+                "content": {
+                    "type": "layout",
+                    "key": "mission_6_grid_s"
+                }
+            },
+            {
+                "type": "group",
+                "header": "Mission 07",
+                "dock": "top",
+                "content": {
+                    "type": "layout",
+                    "key": "mission_7_grid_s"
+                }
+            },
+            {
+                "type": "array",
+                "orientation": "horizontal",
+                "dock": "top",
+                "content": [
+                    {
+                        "type": "group",
+                        "header": "Mission 08",
+                        "dock": "top",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_8_grid_s"
+                        }
+                    },
+                    {
+                        "type": "group",
+                        "header": "Mission 09",
+                        "dock": "top",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_9_grid_s"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "missions_keyitems_grid_h2_s": {
+        "type": "array",
+        "orientation": "vertical",
+        "content": [
+            {
+                "type": "array",
+                "orientation": "horizontal",
+                "dock": "top",
+                "content": [
+                    {
+                        "type": "group",
+                        "header": "Mission 10",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_10_grid_s"
+                        }
+                    },
+                    {
+                        "type": "group",
+                        "header": "",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_11_grid_s"
+                        }
+                    }
+                ]
+            },
+            {
+                "type": "array",
+                "orientation": "horizontal",
+                "content": [
+                    {
+                        "type": "group",
+                        "header": "Mission 12",
+                        "dock": "top",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_12_grid_s"
+                        }
+                    },
+                    {
+                        "type": "group",
+                        "header": "Mission 13",
+                        "dock": "top",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_13_grid_s"
+                        }
+                    }
+                ]
+            },
+            {
+                "type": "group",
+                "header": "Mission 15",
+                "content": {
+                    "type": "layout",
+                    "key": "mission_15_grid_s"
+                }
+            },
+            {
+                "type": "array",
+                "orientation": "horizontal",
+                "content": [
+                    {
+                        "type": "group",
+                        "header": "Mission 16        Mission 19",
+                        "content": {
+                            "type": "layout",
+                            "key": "mission_16_19_grid_s"
+                        }
+                    }
+                ]
+            }
+        ]
     }
 }

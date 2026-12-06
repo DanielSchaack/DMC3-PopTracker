@@ -26,5 +26,33 @@
                 "Kalina Ann - Progressive Upgrade"
             ]
         ]
+    },
+    "guns_grid_s": {
+        "type": "itemgrid",
+        "h_alignment": "left",
+        "item_margin": "5,4",
+        "item_size": 32,
+        "rows": [
+            [
+                "Ebony & Ivory",
+                "Ebony & Ivory - Progressive Upgrade"
+            ],
+            [
+                "Shotgun",
+                "Shotgun - Progressive Upgrade"
+            ],
+            [
+                "Artemis",
+                "Artemis - Progressive Upgrade"
+            ],
+            [
+                "Spiral",
+                "Spiral - Progressive Upgrade"
+            ],
+            [
+                "Kalina Ann",
+                "Kalina Ann - Progressive Upgrade"
+            ]
+        ]
     }
 }

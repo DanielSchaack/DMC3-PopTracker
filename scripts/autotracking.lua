@@ -22,4 +22,3 @@ require("scripts/settings")
 require("scripts/autotracking/archipelago")
 
 
-        
