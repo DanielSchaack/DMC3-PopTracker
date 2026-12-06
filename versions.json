@@ -1,6 +1,18 @@
 {
     "versions": [
         {
+            "package_version": "0.4.0",
+            "download_url": "https://github.com/DanielSchaack/DMC3-PopTracker/releases/download/0.4.0/DMC3-PopTracker.zip",
+            "sha256": "4ffa56faacd23f441e704236b6cab2eb9b65bf3cf76d4bf1586447e5a0689339",
+            "changelog": [
+                "New horizontal layout",
+                "Support for 720p (/small) layouts",
+                "Now track optionally non-randomized options like gun levels, styles, devil arm skills",
+                "Logic fixes - M6 finish no longer depends on the adjudicator, M9 blue orb fragment properly requires weapon for air hike",
+                "Support for gun shop checks"
+            ]
+        },
+        {
             "package_version": "0.3.2",
             "download_url": "https://github.com/DanielSchaack/DMC3-PopTracker/releases/download/0.3.2/DMC3-PopTracker.zip",
             "sha256": "1d0dbc286c06cff4655afede9f97145c27b96c945791fb29e5744b4bff8bacd6",
